@@ -1,0 +1,257 @@
+// ─── MediMitra Sample Data ─────────────────────────────────────────────────────
+// ⚠️  ILLUSTRATIVE SAMPLE DATA ONLY — No real medical or patient information.
+// These are fictional names and example medicines for UI demonstration purposes.
+
+import type { FamilyMember, Medicine, Reminder, QuickAction } from '../types';
+
+export const SAMPLE_FAMILY_MEMBERS: FamilyMember[] = [
+  {
+    id: 'fm-1',
+    name: 'Ramesh Patil',
+    relation: 'Father',
+    age: 62,
+    avatarInitials: 'RP',
+    avatarColor: 'from-blue-500 to-blue-700',
+    medicineCount: 3,
+  },
+  {
+    id: 'fm-2',
+    name: 'Sunita Patil',
+    relation: 'Mother',
+    age: 58,
+    avatarInitials: 'SP',
+    avatarColor: 'from-rose-500 to-pink-600',
+    medicineCount: 2,
+  },
+  {
+    id: 'fm-3',
+    name: 'Aditya Patil',
+    relation: 'Son',
+    age: 14,
+    avatarInitials: 'AP',
+    avatarColor: 'from-emerald-500 to-teal-600',
+    medicineCount: 1,
+  },
+];
+
+export const SAMPLE_MEDICINES: Medicine[] = [
+  {
+    id: 'med-1',
+    name: 'Metformin 500mg',
+    genericName: 'Metformin Hydrochloride',
+    purpose: {
+      en: 'Controls blood sugar levels in Type 2 Diabetes',
+      hi: 'टाइप 2 मधुमेह में रक्त शर्करा को नियंत्रित करता है',
+      mr: 'टाइप 2 मधुमेहात रक्तातील साखर नियंत्रित करते',
+    },
+    dosage: '1 tablet',
+    frequency: 'Twice daily (after meals)',
+    prescribedBy: 'Dr. Anita Sharma',
+    prescribedFor: 'Ramesh Patil',
+    pillsRemaining: 18,
+    totalPills: 30,
+    color: 'blue',
+    icon: '💊',
+    nextDose: '2026-10-27T20:00:00',
+    tags: ['Diabetes', 'Daily'],
+  },
+  {
+    id: 'med-2',
+    name: 'Amlodipine 5mg',
+    genericName: 'Amlodipine Besylate',
+    purpose: {
+      en: 'Manages high blood pressure (hypertension)',
+      hi: 'उच्च रक्तचाप (हाइपरटेंशन) को नियंत्रित करता है',
+      mr: 'उच्च रक्तदाब (हायपरटेन्शन) नियंत्रित करते',
+    },
+    dosage: '1 tablet',
+    frequency: 'Once daily (morning)',
+    prescribedBy: 'Dr. Anita Sharma',
+    prescribedFor: 'Ramesh Patil',
+    pillsRemaining: 22,
+    totalPills: 30,
+    color: 'indigo',
+    icon: '🫀',
+    nextDose: '2026-10-28T08:00:00',
+    tags: ['Blood Pressure', 'Daily'],
+  },
+  {
+    id: 'med-3',
+    name: 'Pantoprazole 40mg',
+    genericName: 'Pantoprazole Sodium',
+    purpose: {
+      en: 'Reduces stomach acid and treats acidity',
+      hi: 'पेट में एसिड को कम करता है और एसिडिटी का उपचार करता है',
+      mr: 'पोटातील आम्ल कमी करते आणि आम्लपित्त बरे करते',
+    },
+    dosage: '1 tablet',
+    frequency: 'Once daily (before breakfast)',
+    prescribedBy: 'Dr. Vikas Desai',
+    prescribedFor: 'Sunita Patil',
+    pillsRemaining: 7,
+    totalPills: 14,
+    color: 'rose',
+    icon: '🔴',
+    nextDose: '2026-10-28T07:30:00',
+    tags: ['Acidity', 'Daily'],
+  },
+  {
+    id: 'med-4',
+    name: 'Cetirizine 10mg',
+    genericName: 'Cetirizine Hydrochloride',
+    purpose: {
+      en: 'Relieves allergy symptoms like sneezing and itching',
+      hi: 'छींक और खुजली जैसे एलर्जी के लक्षणों से राहत देता है',
+      mr: 'शिंका आणि खाज यांसारख्या ऍलर्जीच्या लक्षणांपासून आराम देते',
+    },
+    dosage: '1 tablet',
+    frequency: 'Once daily (at bedtime)',
+    prescribedBy: 'Dr. Priya Kulkarni',
+    prescribedFor: 'Aditya Patil',
+    pillsRemaining: 5,
+    totalPills: 10,
+    color: 'amber',
+    icon: '🌿',
+    nextDose: '2026-10-27T21:30:00',
+    tags: ['Allergy', 'As needed'],
+  },
+];
+
+export const SAMPLE_REMINDERS: Reminder[] = [
+  {
+    id: 'rem-1',
+    medicineName: 'Cetirizine 10mg',
+    memberName: 'Aditya Patil',
+    time: '09:30 PM',
+    dosage: '1 tablet',
+    status: 'upcoming',
+    icon: '🌿',
+    color: 'amber',
+  },
+  {
+    id: 'rem-2',
+    medicineName: 'Metformin 500mg',
+    memberName: 'Ramesh Patil',
+    time: '08:00 PM',
+    dosage: '1 tablet (after dinner)',
+    status: 'upcoming',
+    icon: '💊',
+    color: 'blue',
+  },
+  {
+    id: 'rem-3',
+    medicineName: 'Amlodipine 5mg',
+    memberName: 'Ramesh Patil',
+    time: '08:00 AM',
+    dosage: '1 tablet',
+    status: 'taken',
+    icon: '🫀',
+    color: 'indigo',
+  },
+  {
+    id: 'rem-4',
+    medicineName: 'Pantoprazole 40mg',
+    memberName: 'Sunita Patil',
+    time: '07:30 AM',
+    dosage: '1 tablet (before breakfast)',
+    status: 'taken',
+    icon: '🔴',
+    color: 'rose',
+  },
+];
+
+export const QUICK_ACTIONS: QuickAction[] = [
+  {
+    id: 'qa-scan',
+    title: { en: 'Scan Medicine', hi: 'दवाई स्कैन करें', mr: 'औषध स्कॅन करा' },
+    description: {
+      en: 'Photograph a medicine strip or bottle',
+      hi: 'दवाई की पट्टी या बोतल की फोटो लें',
+      mr: 'औषधाची पट्टी किंवा बाटलीचा फोटो घ्या',
+    },
+    icon: '📷',
+    color: 'violet',
+    gradient: 'from-violet-500 to-purple-600',
+    isComingSoon: true,
+  },
+  {
+    id: 'qa-search',
+    title: { en: 'Search Medicine', hi: 'दवाई खोजें', mr: 'औषध शोधा' },
+    description: {
+      en: 'Look up any medicine by name',
+      hi: 'नाम से किसी भी दवाई की जानकारी पाएं',
+      mr: 'नावाने कोणतेही औषध शोधा',
+    },
+    icon: '🔍',
+    color: 'teal',
+    gradient: 'from-teal-500 to-cyan-600',
+    isComingSoon: true,
+  },
+  {
+    id: 'qa-add',
+    title: { en: 'Add Medicine', hi: 'दवाई जोड़ें', mr: 'औषध जोडा' },
+    description: {
+      en: 'Add a doctor-prescribed medicine',
+      hi: 'डॉक्टर द्वारा निर्धारित दवाई जोड़ें',
+      mr: 'डॉक्टरांनी सांगितलेले औषध जोडा',
+    },
+    icon: '➕',
+    color: 'emerald',
+    gradient: 'from-emerald-500 to-green-600',
+    isComingSoon: true,
+  },
+  {
+    id: 'qa-profile',
+    title: { en: 'Family Profiles', hi: 'परिवार प्रोफाइल', mr: 'कौटुंबिक प्रोफाइल' },
+    description: {
+      en: 'Manage health profiles for family members',
+      hi: 'परिवार के सदस्यों की स्वास्थ्य प्रोफाइल प्रबंधित करें',
+      mr: 'कुटुंबातील सदस्यांच्या आरोग्य प्रोफाइल व्यवस्थापित करा',
+    },
+    icon: '👨‍👩‍👧‍👦',
+    color: 'orange',
+    gradient: 'from-orange-500 to-amber-500',
+    isComingSoon: true,
+  },
+];
+
+export const UI_STRINGS = {
+  appName: { en: 'MediMitra', hi: 'मेडीमित्र', mr: 'मेडीमित्र' },
+  tagline: {
+    en: 'Your Family Medicine Assistant',
+    hi: 'आपका पारिवारिक दवाई सहायक',
+    mr: 'तुमचा कौटुंबिक औषध सहाय्यक',
+  },
+  nav: {
+    dashboard: { en: 'Dashboard', hi: 'डैशबोर्ड', mr: 'डॅशबोर्ड' },
+    medicines: { en: 'My Medicines', hi: 'मेरी दवाइयाँ', mr: 'माझी औषधे' },
+    reminders: { en: 'Reminders', hi: 'अनुस्मारक', mr: 'स्मरणपत्रे' },
+    family: { en: 'Family', hi: 'परिवार', mr: 'कुटुंब' },
+  },
+  sections: {
+    quickActions: { en: 'Quick Actions', hi: 'त्वरित क्रियाएँ', mr: 'जलद क्रिया' },
+    upcomingReminders: {
+      en: "Today's Reminders",
+      hi: 'आज के अनुस्मारक',
+      mr: 'आजची स्मरणपत्रे',
+    },
+    myMedicines: { en: 'My Medicines', hi: 'मेरी दवाइयाँ', mr: 'माझी औषधे' },
+    familyProfiles: { en: 'Family Profiles', hi: 'परिवार प्रोफाइल', mr: 'कौटुंबिक प्रोफाइल' },
+  },
+  status: {
+    upcoming: { en: 'Upcoming', hi: 'आगामी', mr: 'येणारे' },
+    taken: { en: 'Taken ✓', hi: 'ले लिया ✓', mr: 'घेतले ✓' },
+    missed: { en: 'Missed', hi: 'चूक गई', mr: 'चुकले' },
+  },
+  labels: {
+    prescribedBy: { en: 'Dr.', hi: 'डॉ.', mr: 'डॉ.' },
+    for: { en: 'For:', hi: 'के लिए:', mr: 'साठी:' },
+    pills: { en: 'pills left', hi: 'गोलियाँ बची', mr: 'गोळ्या शिल्लक' },
+    comingSoon: { en: 'Coming Soon', hi: 'जल्द आ रहा है', mr: 'लवकरच येणार' },
+    sampleData: {
+      en: '⚠️ Sample data only — not real medical information',
+      hi: '⚠️ केवल नमूना डेटा — वास्तविक चिकित्सा जानकारी नहीं',
+      mr: '⚠️ केवळ नमुना डेटा — वास्तविक वैद्यकीय माहिती नाही',
+    },
+  },
+};
